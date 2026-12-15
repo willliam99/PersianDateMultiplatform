@@ -38,21 +38,21 @@ class PersianDateTimeFormatTest {
     }
 
     @Test
-    fun `format 12h time with AM PM`() {
+    fun `format 12h time with PM marker`() {
         val fmt = PersianDateTimeFormat().apply {
-            dateTime = fakeDateTime()
-            hour12(); char(':'); minute(); char(' '); amPm()
-        }
-        assertEquals("02:05 PM", fmt.build())
-    }
-
-    @Test
-    fun `format 12h time with lowercase am pm`() {
-        val fmt = PersianDateTimeFormat().apply {
-            dateTime = fakeDateTime()
+            dateTime = fakeDateTime() // 14:05
             hour12(); char(':'); minute(); char(' '); amPm()
         }
         assertEquals("02:05 " + "ب.‌ظ", fmt.build())
+    }
+
+    @Test
+    fun `format 12h time with AM marker`() {
+        val fmt = PersianDateTimeFormat().apply {
+            dateTime = fakeDateTime().copy(hour = 9) // 09:05
+            hour12(); char(':'); minute(); char(' '); amPm()
+        }
+        assertEquals("09:05 " + "ق.‌ظ", fmt.build())
     }
 
     @Test

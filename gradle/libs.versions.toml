@@ -1,24 +1,27 @@
 [versions]
-agp = "8.12.3"
-
-composeHotReload = "1.0.0-beta08"
-composeMultiplatform = "1.9.0"
-android-compileSdk = "36"
 android-minSdk = "24"
-android-targetSdk = "36"
-kotlin = "2.2.20"
+android-targetSdk = "37"
+android-compileSdk = "37"
+android-compileSdkMinor = "2"
 
-kotlinxDatetime = "0.7.1"
-serializationPlugin = "2.2.0"
-serializationLibrary = "1.9.0"
+kotlinx-serializationJson = "1.13.0"
+kotlinx-datetime = "0.8.0"
+compose-multiplatform = "1.13.0"
+
+# Plugins
+agp = "9.5.3"
+kotlin = "2.5.0"
+
+
 [libraries]
+kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serializationJson" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
-kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serializationLibrary" }
+
+
 [plugins]
-androidLibrary = { id = "com.android.library", version.ref = "agp" }
-composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "composeHotReload" }
-composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
-composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidKmpLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

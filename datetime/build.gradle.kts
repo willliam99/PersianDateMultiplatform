@@ -1,15 +1,11 @@
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
+    alias(libs.plugins.androidKmpLibrary)
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
-    alias(libs.plugins.kotlin.serialization)
-    id("org.jetbrains.dokka") version "2.0.0"
-    id("com.vanniktech.maven.publish") version "0.34.0"
+    alias(libs.plugins.kotlinSerialization)
+    id("org.jetbrains.dokka") version "2.3.1"
+    id("com.vanniktech.maven.publish") version "0.37.0"
     id("maven-publish")
     signing
 }
@@ -18,48 +14,51 @@ group = "io.github.faridsolgi"
 version = "0.2.3"
 
 kotlin {
-    jvm()
-    wasmJs {
-        browser()
-        nodejs()
-        d8()
-    }
-    androidTarget {
-        publishLibraryVariants("release")
-        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    android {
+        namespace = "io.github.faridsolgi.persianDateTime"
+        compileSdk {
+            version = release(version = libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
+
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
+    }
+
     iosX64()
     iosArm64()
     iosSimulatorArm64()
     linuxX64()
 
-    sourceSets {
-        val commonMain by getting {
-            dependencies {
-                implementation(libs.kotlinx.datetime)
-                implementation(libs.kotlinx.serialization)
-            }
-        }
-        val commonTest by getting {
-            dependencies {
-                implementation(libs.kotlin.test)
-            }
-        }
+    js {
+        browser()
+        nodejs()
     }
-}
 
-android {
-    namespace = "io.github.faridsolgi.persianDateTime"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-    defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
+    wasmJs {
+        browser()
+        nodejs()
+        d8()
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.kotlinx.serializationJson)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
     }
 }
 
@@ -75,19 +74,21 @@ tasks.named("publishKotlinMultiplatformPublicationToMavenLocal") {
     dependsOn("signJvmPublication")
     dependsOn("signWasmJsPublication")
     dependsOn("signAndroidReleasePublication")
-
 }
+
 signing {
     useInMemoryPgpKeys(
-        System.getenv("MAVEN_KEY_ID") as String?,
-        System.getenv("MAVEN_SECRET_KEY") as String?,
-        System.getenv("MAVEN_GPG_PASSWORD") as String?
+        System.getenv("MAVEN_KEY_ID"),
+        System.getenv("MAVEN_SECRET_KEY"),
+        System.getenv("MAVEN_GPG_PASSWORD")
     )
     sign(publishing.publications)
 }
+
 tasks.withType<PublishToMavenLocal>().configureEach {
     dependsOn(tasks.withType<Sign>())
 }
+
 // مطمئن شو هر publication سورس + javadoc داره
 mavenPublishing {
     publishToMavenCentral()

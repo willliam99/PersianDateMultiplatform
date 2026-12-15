@@ -25,7 +25,7 @@
 
 ### پروژه‌های چندسکویی Kotlin (commonMain)
 
-![نسخه](https://img.shields.io/badge/version-0.2.0--beta1-green.svg)
+![نسخه](https://img.shields.io/badge/version-0.3.0-green.svg)
 
 این کتابخانه در Maven Central منتشر شده است و با Kotlin Standard Library نسخه ۲.۱.۲۰ یا بالاتر سازگار است.
 

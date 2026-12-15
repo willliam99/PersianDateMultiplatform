@@ -6,7 +6,6 @@ android-compileSdkMinor = "2"
 
 kotlinx-serializationJson = "1.13.0"
 kotlinx-datetime = "0.8.0"
-compose-multiplatform = "1.13.0"
 
 # Plugins
 agp = "9.5.3"
